@@ -896,6 +896,10 @@ a.hb-card{ display:block; color:inherit; text-decoration:none }
 .hb-fold > div > .hb-empty-hint{ padding:0 }
 .hb-tabs-host{ min-width:0 }
 
+/* Any part with the hidden attribute stays hidden, whatever its own display
+   rule says (0.10.9). Two parts of specificity beat a part's one class. */
+[class*="hb-"][hidden]{ display:none }
+
 /* Modal. The display rule must be beaten by [hidden] explicitly or the close
    button does nothing. This bug shipped once. */
 .hb-modal{ position:fixed; inset:0; z-index:var(--hb-z-modal); display:flex; align-items:center; justify-content:center; padding:var(--hb-s3) }

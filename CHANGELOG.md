@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.9
+
+- Any `hb-` part with the `hidden` attribute stays hidden; the avatar
+  card showed empty before a drop because its display rule won.
+
 ## 0.10.8
 
 - `HbApiTable` wraps its doc column, and under 560 px of its own width
