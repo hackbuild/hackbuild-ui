@@ -6,7 +6,8 @@ import type { RackTab } from '../vanilla/layout'
 
 
 interface Props {
-  /** Three to five tabs. The first is the live result, never settings. */
+  /** Three to five tabs, the first the live result, never settings; or one,
+      for a thin page: one panel with no tab strip (0.10.10). */
   tabs: RackTab[]
   /** Accessible name of the rack. */
   label?: string
@@ -37,7 +38,7 @@ onBeforeUnmount(() => handle?.dispose())
        named by tab id; the detail slot folds at the foot and is the one
        place internal words may appear. -->
   <aside class="hb-rack" :aria-label="props.label" data-ux="rack">
-    <nav ref="strip" class="hb-tabs" role="tablist" :aria-label="`${props.label} tabs`">
+    <nav v-if="props.tabs.length > 1" ref="strip" class="hb-tabs" role="tablist" :aria-label="`${props.label} tabs`">
       <button
         v-for="t in props.tabs"
         :id="`${base}-${t.id}-t`"
@@ -55,8 +56,9 @@ onBeforeUnmount(() => handle?.dispose())
       :id="`${base}-${t.id}`"
       :key="t.id"
       class="hb-rack-pane"
-      role="tabpanel"
-      :aria-labelledby="`${base}-${t.id}-t`"
+      :role="props.tabs.length > 1 ? 'tabpanel' : 'region'"
+      :aria-labelledby="props.tabs.length > 1 ? `${base}-${t.id}-t` : undefined"
+      :aria-label="props.tabs.length > 1 ? undefined : t.label"
       :hidden="(tab || props.tabs[0]?.id) !== t.id"
     >
       <slot :name="t.id" />

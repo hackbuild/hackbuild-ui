@@ -6789,7 +6789,7 @@
      "name": "tabs",
      "type": "RackTab[]",
      "required": true,
-     "doc": "Three to five tabs. The first is the live result, never settings."
+     "doc": "Three to five tabs, the first the live result, never settings; or one, for a thin page: one panel with no tab strip (0.10.10)."
     },
     {
      "name": "label",

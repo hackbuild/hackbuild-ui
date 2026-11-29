@@ -1571,7 +1571,8 @@ above keep Font Awesome solid (`set="solid"`).
 Every tool screen is one of six layouts, each taken from an original. The
 shape: one light 52 px bar; one subject that fills (60 percent of the
 viewport at 1440, the top of the screen on a phone); one 380 px rack of
-three to five tabs, the first the live result; one pink action, the next
+three to five tabs, the first the live result, or one panel with no tabs
+when the page is thin; one pink action, the next
 thing to do; the few repeated verbs as a row on the subject.
 
 | Layout | Original | Vue | Vanilla | Subject | Rack |
@@ -1639,8 +1640,8 @@ by 844 and fails a screen on any of: more than one bar or a bar over
 52 px; more than 15 enabled controls in first view outside the rack; a
 disabled control in first view; not exactly one pink action; a subject
 under 60 percent of the viewport at 1440 or starting below the upper half
-at 390; a rack not 380 px wide, not the same width on every tab, without
-three to five tabs or over 20 controls; sideways scroll; header items that
+at 390; a rack not 380 px wide, not the same width on every tab, with
+two tabs or more than five, or over 20 controls; sideways scroll; header items that
 cross; an internal word in first view text. The six demo routes
 `#/layouts/<kind>` of the docs site pass it, except that the gate still
 asks the conversation for a rack, which clevis does not have.
@@ -1748,8 +1749,9 @@ layouts that carry it.
    top of the screen on a phone.
 3. The empty state lives in the subject. "drop an image", a sample, or a
    scripted reply works before any model is loaded.
-4. One rack, a fixed 380 px with three to five tabs. The first tab is the
-   live result, never settings. On a phone it becomes a bottom sheet and
+4. One rack, a fixed 380 px with three to five tabs, or one panel and no
+   tabs when the page is thin (0.10.10). The first tab is the live
+   result, never settings. On a phone it becomes a bottom sheet and
    the input stays visible.
 5. One pink action, the next thing to do. Everything else is light.
 6. Verbs on the subject: the few repeated actions sit as a row on the stage.

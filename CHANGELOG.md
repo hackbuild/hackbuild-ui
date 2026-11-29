@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.10
+
+- `HbRack` with one tab is one panel: no tab strip, the pane a labelled
+  region. A thin page gets one panel, not tabs. Every layout that takes
+  rack tabs passes one through.
+
 ## 0.10.9
 
 - Any `hb-` part with the `hidden` attribute stays hidden; the avatar
