@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.8
+
+- `HbApiTable` wraps its doc column, and under 560 px of its own width
+  stacks each row: name and type, then the default and the doc.
+
 ## 0.10.7
 
 - Docs parts: `HbDocPage` (sticky side nav, a drawer under 900 px),

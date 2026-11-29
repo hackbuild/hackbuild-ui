@@ -5438,5 +5438,20 @@ svg.hb-stroke,.hb-stroke svg{ fill:none; stroke:currentColor; stroke-width:2; st
 .hb-demo-area{ background:var(--hb-paper-sunk); border:var(--hb-border) dashed var(--hb-ink-3); padding:var(--hb-s4); min-width:0; position:relative }
 .hb-demo-area.is-dark{ background:var(--hb-void); padding:0 }
 @media(max-width:560px){ .hb-demo-area{ padding:var(--hb-s2) } }
-.hb-api{ min-width:0 }
+.hb-api{ min-width:0; container-type:inline-size }
+/* The doc column wraps instead of scrolling; under 560 px of its own width
+   each row stacks: the name and type on one line, the default and the doc
+   under them. */
+.hb-api .hb-table td:last-child{ white-space:normal; min-width:24ch }
+@container (max-width:560px){
+  .hb-api .hb-table, .hb-api .hb-table tbody{ display:block; overflow:visible }
+  .hb-api .hb-table thead{ display:none }
+  .hb-api .hb-table tr{ display:grid; grid-template-columns:auto minmax(0, 1fr); gap:2px var(--hb-s2); padding:var(--hb-s2) 0; border-bottom:1px solid var(--hb-ink-3) }
+  .hb-api .hb-table td{ border:0; padding:0 var(--hb-s1); white-space:normal; overflow-wrap:anywhere; min-width:0 }
+  .hb-api .hb-table td:nth-child(1){ font-weight:700 }
+  .hb-api .hb-table td:nth-child(2){ color:var(--hb-ink-2) }
+  .hb-api .hb-table td:nth-child(3):not(:empty)::before{ content:"default "; color:var(--hb-ink-3) }
+  .hb-api .hb-table td:nth-child(3),.hb-api .hb-table td:nth-child(4){ grid-column:1 / -1 }
+  .hb-api .hb-table td:empty{ display:none }
+}
 .hb-api-title{ margin-bottom:var(--hb-s1) }
