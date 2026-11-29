@@ -216,6 +216,15 @@ export const registry: RegistryGroup[] = [
     ],
   },
   {
+    category: 'docs',
+    entries: [
+      { name: 'HbDocPage', blurb: 'side nav beside the page, a drawer on a phone' },
+      { name: 'HbDocNav', blurb: 'groups of links, the current one pink' },
+      { name: 'HbDemo', blurb: 'a part running alone in a dashed well' },
+      { name: 'HbApiTable', blurb: 'options, props or events and what each does' },
+    ],
+  },
+  {
     category: 'deprecated in 0.10.0, gone in 0.11.0',
     entries: [
       { name: 'HbActions', blurb: 'a row of verbs that wraps' },

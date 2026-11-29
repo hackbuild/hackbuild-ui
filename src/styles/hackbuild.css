@@ -2358,6 +2358,8 @@ button.hb-tseg-t:focus-visible,.hb-tseg-who:focus-visible{ outline:var(--hb-bord
   border:var(--hb-border) solid var(--hb-ink);
 }
 .hb-wave > canvas{ position:absolute; inset:0; width:100%; height:100%; display:block }
+/* A labelled strip draws under its label band, so the name never sits on the bars. */
+.hb-wave:has(> .hb-wave-label) > canvas,.hb-wave:has(> .hb-wave-value) > canvas{ top:22px; height:calc(100% - 22px) }
 .hb-wave-label{
   position:absolute; left:var(--hb-s2); top:var(--hb-s1); z-index:2;
   font-family:var(--hb-readout); font-size:15px; color:var(--hb-lit-label); text-transform:uppercase;
@@ -4281,6 +4283,24 @@ button.hb-statuslist-row:focus-visible{ outline:var(--hb-border-hd) solid var(--
 }
 .hb-ov-frame:not(.has-pad) > .hb-ov-top > .hb-ov-tele{ justify-self:start; align-items:flex-start }
 .hb-ov-frame:not(.has-pad) > .hb-ov-top:not(:has(> .hb-ov-tl)){ grid-template-areas:"tele tr" }
+/* On a wide, tall stage the foot is one band along the bottom edge
+   (0.10.7): the low corners at the sides, and the caption, the hint and
+   the verbs stacked in the middle column between them, verbs lowest.
+   Nothing climbs up the middle of the stage onto the subject. A shorter
+   stage keeps the column above, where the caption gives way first. */
+@container (min-width:761px) and (min-height:400px){
+  .hb-ov-frame > .hb-ov-foot{
+    display:grid; grid-template-columns:auto minmax(0, 1fr) auto;
+    grid-template-rows:minmax(0, auto) auto auto;
+    grid-template-areas:"bl cap br" "bl hint br" "bl b br"; align-items:end; column-gap:var(--hb-s3); row-gap:var(--hb-s1);
+  }
+  .hb-ov-frame > .hb-ov-foot > .hb-ov-low{ display:contents }
+  .hb-ov-frame > .hb-ov-foot > .hb-ov-low > .hb-ov-bl{ grid-area:bl; align-self:end }
+  .hb-ov-frame > .hb-ov-foot > .hb-ov-low > .hb-ov-br{ grid-area:br; align-self:end; margin-left:0 }
+  .hb-ov-frame > .hb-ov-foot > .hb-ov-cap{ grid-area:cap; align-self:stretch }
+  .hb-ov-frame > .hb-ov-foot > .hb-ov-hint{ grid-area:hint }
+  .hb-ov-frame > .hb-ov-foot > .hb-ov-b{ grid-area:b; justify-content:center }
+}
 /* Under 561 px of viewport the hint gives way to the scene: it names keys
    and mouse moves a phone does not have. */
 @container (min-width:561px){ .hb-ov-hint{ display:flex } }
@@ -4294,6 +4314,7 @@ button.hb-statuslist-row:focus-visible{ outline:var(--hb-border-hd) solid var(--
   max-width:min(720px, 100%); pointer-events:none; text-align:center;
 }
 .hb-caption-echo{
+  flex:none;
   font-family:var(--hb-utility); font-size:11px; letter-spacing:.03em; color:var(--hb-lit-info);
   background:color-mix(in srgb, var(--hb-void) 80%, transparent);
   border:1px solid var(--hb-ink-border); padding:calc(var(--hb-s1) / 2) var(--hb-s2); max-width:100%;
@@ -5378,3 +5399,44 @@ svg.hb-stroke,.hb-stroke svg{ fill:none; stroke:currentColor; stroke-width:2; st
 .hb-lay-tools .hb-toolrail-wrap{ align-items:center }
 .hb-lay-tools .hb-toolrail{ border:0; box-shadow:none; background:transparent }
 .hb-lay-tools .hb-toolrail-hint{ display:none }
+
+/* Docs (0.10.7). HbDocPage is a sticky side nav beside the main column;
+   under 900 px the nav moves into a left drawer behind one button.
+   HbDocNav is groups of plain links, the current one pink. HbDemo is a
+   part running alone in a dashed well, dark for stages and frames.
+   HbApiTable lists options, props or events with what each does. */
+.hb-docpage{ display:grid; grid-template-columns:200px minmax(0, 1fr); gap:var(--hb-s6); align-items:start }
+.hb-docpage-side{ position:sticky; top:var(--hb-s4); max-height:calc(100vh - var(--hb-s6)); overflow:auto; padding-right:var(--hb-s2) }
+.hb-docpage-main{ min-width:0; display:flex; flex-direction:column; gap:var(--hb-s5) }
+.hb-docpage-navbtn{ display:none; align-self:flex-start }
+@media(max-width:900px){
+  .hb-docpage{ grid-template-columns:minmax(0, 1fr) }
+  .hb-docpage-side{ display:none }
+  .hb-docpage-navbtn{ display:inline-flex }
+}
+.hb-docnav-group + .hb-docnav-group{ margin-top:var(--hb-s4) }
+.hb-docnav-title{
+  font-family:var(--hb-utility); font-size:11px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.1em; color:var(--hb-ink-3); margin:0 0 var(--hb-s1);
+}
+.hb-docnav-link{
+  display:flex; align-items:baseline; gap:var(--hb-s2); padding:3px var(--hb-s2);
+  font-family:var(--hb-utility); font-size:12px; color:var(--hb-ink-2); text-decoration:none;
+  border-left:var(--hb-border-em) solid transparent;
+}
+.hb-docnav-link:hover{ color:var(--hb-ink); background:var(--hb-pink-10) }
+.hb-docnav-link.is-here{ color:var(--hb-pink); border-left-color:var(--hb-pink) }
+.hb-docnav-link:focus-visible{ outline:var(--hb-border) solid var(--hb-pink); outline-offset:-2px }
+.hb-docnav-note{ margin-left:auto; font-size:11px; color:var(--hb-ink-3) }
+@media(pointer:coarse){ .hb-docnav-link{ min-height:44px; align-items:center } }
+.hb-demo{ display:flex; flex-direction:column; gap:var(--hb-s2); min-width:0 }
+.hb-demo-head{ display:flex; align-items:center; gap:var(--hb-s2) }
+.hb-demo-head > .hb-spacer{ flex:1 }
+.hb-demo-title{ font-family:var(--hb-readout); font-size:var(--hb-readout-lg); font-weight:400; margin:0 }
+.hb-demo-fixture{ font-family:var(--hb-readout); font-size:var(--hb-readout-sm); line-height:1; background:var(--hb-ink); color:var(--hb-paper); padding:2px 6px 1px }
+.hb-demo-note{ font-family:var(--hb-note); font-size:14px; color:var(--hb-ink-2); margin:0 }
+.hb-demo-area{ background:var(--hb-paper-sunk); border:var(--hb-border) dashed var(--hb-ink-3); padding:var(--hb-s4); min-width:0; position:relative }
+.hb-demo-area.is-dark{ background:var(--hb-void); padding:0 }
+@media(max-width:560px){ .hb-demo-area{ padding:var(--hb-s2) } }
+.hb-api{ min-width:0 }
+.hb-api-title{ margin-bottom:var(--hb-s1) }

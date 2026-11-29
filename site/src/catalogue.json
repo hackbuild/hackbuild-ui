@@ -647,6 +647,27 @@
    ]
   },
   {
+   "category": "docs",
+   "entries": [
+    {
+     "name": "HbDocPage",
+     "blurb": "side nav beside the page, a drawer on a phone"
+    },
+    {
+     "name": "HbDocNav",
+     "blurb": "groups of links, the current one pink"
+    },
+    {
+     "name": "HbDemo",
+     "blurb": "a part running alone in a dashed well"
+    },
+    {
+     "name": "HbApiTable",
+     "blurb": "options, props or events and what each does"
+    }
+   ]
+  },
+  {
    "category": "deprecated in 0.10.0, gone in 0.11.0",
    "entries": [
     {
@@ -837,6 +858,32 @@
      "doc": "True when the key matches the pattern."
     }
    ],
+   "events": [],
+   "slots": []
+  },
+  "HbApiTable": {
+   "props": [
+    {
+     "name": "rows",
+     "type": "HbApiRow[]",
+     "required": true
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "default": "'options'",
+     "doc": "The label over the table: options, props, events, returns."
+    },
+    {
+     "name": "empty",
+     "type": "string",
+     "required": false,
+     "default": "'none'",
+     "doc": "Shown when there are no rows."
+    }
+   ],
+   "models": [],
    "events": [],
    "slots": []
   },
@@ -2539,6 +2586,44 @@
    ],
    "slots": []
   },
+  "HbDemo": {
+   "props": [
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "default": "''",
+     "doc": "The heading over the demo."
+    },
+    {
+     "name": "note",
+     "type": "string",
+     "required": false,
+     "default": "''",
+     "doc": "One plain line under the heading."
+    },
+    {
+     "name": "fixture",
+     "type": "boolean",
+     "required": false,
+     "default": "false",
+     "doc": "Mark the demo as running on made up data."
+    },
+    {
+     "name": "dark",
+     "type": "boolean",
+     "required": false,
+     "default": "false",
+     "doc": "A dark well for a stage, a frame or a 3D view."
+    }
+   ],
+   "models": [],
+   "events": [],
+   "slots": [
+    "actions",
+    "default"
+   ]
+  },
   "HbDial": {
    "props": [
     {
@@ -2590,6 +2675,61 @@
    ],
    "events": [],
    "slots": []
+  },
+  "HbDocNav": {
+   "props": [
+    {
+     "name": "groups",
+     "type": "HbDocNavGroup[]",
+     "required": true
+    },
+    {
+     "name": "current",
+     "type": "string",
+     "required": false,
+     "default": "''",
+     "doc": "The href of the page on screen; its link is marked current."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "default": "'contents'",
+     "doc": "Accessible name of the nav."
+    }
+   ],
+   "models": [],
+   "events": [
+    {
+     "name": "navigate",
+     "args": "href: string",
+     "doc": "A link was pressed, so a drawer holding the nav can close."
+    }
+   ],
+   "slots": []
+  },
+  "HbDocPage": {
+   "props": [
+    {
+     "name": "navLabel",
+     "type": "string",
+     "required": false,
+     "default": "'contents'",
+     "doc": "Label of the button that opens the nav under 900 px."
+    }
+   ],
+   "models": [
+    {
+     "name": "v-model:open",
+     "type": "boolean",
+     "doc": "The nav drawer on a narrow screen."
+    }
+   ],
+   "events": [],
+   "slots": [
+    "nav",
+    "default"
+   ]
   },
   "HbDots": {
    "props": [

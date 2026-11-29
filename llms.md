@@ -1080,6 +1080,35 @@ seeded little people on plates.
 
 square pips: difficulty, skill.
 
+#### docs
+
+```ts
+<HbDocPage> props { "v-model:open"?: boolean; navLabel?: string = 'contents' }
+  slots nav, default
+```
+
+side nav beside the page, a drawer on a phone.
+
+```ts
+<HbDocNav> props { groups: HbDocNavGroup[]; current?: string = ''; label?: string = 'contents' }
+  events { navigate: [href: string] }
+```
+
+groups of links, the current one pink.
+
+```ts
+<HbDemo> props { title?: string = ''; note?: string = ''; fixture?: boolean = false; dark?: boolean = false }
+  slots actions, default
+```
+
+a part running alone in a dashed well.
+
+```ts
+<HbApiTable> props { rows: HbApiRow[]; title?: string = 'options'; empty?: string = 'none' }
+```
+
+options, props or events and what each does.
+
 #### deprecated in 0.10.0, gone in 0.11.0
 
 ```ts

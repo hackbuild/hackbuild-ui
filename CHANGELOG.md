@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.10.7
+
+- Docs parts: `HbDocPage` (sticky side nav, a drawer under 900 px),
+  `HbDocNav` (grouped links, the current one pink), `HbDemo` (a part
+  running alone in a dashed well, dark for stages) and `HbApiTable`
+  (options with type, default and what each does).
+- A wide, tall stage (761 by 400 px and up) lays its foot out as one band
+  along the bottom edge: insets at the sides, the caption, key hint and
+  verbs in the middle column. They no longer climb onto the subject.
+- The caption's echo line keeps its height; the reply line gives way
+  first, so the echo is never half covered.
+- A labelled wave strip draws its bars under the label band.
+
 ## 0.10.6
 
 - A type floor: no Plex under 11 px, no VT323 under 15 px (84 rules moved
