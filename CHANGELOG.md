@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.11
+
+- Parts inside a rack pane sit 12 px apart, and a `.hb-panel-hd` gets
+  24 px above it. A note or head no longer sits flush under the control
+  above it. A mounted view's `.hb-view` host is display contents, so its
+  first part takes the gap.
+
 ## 0.10.10
 
 - `HbRack` with one tab is one panel: no tab strip, the pane a labelled

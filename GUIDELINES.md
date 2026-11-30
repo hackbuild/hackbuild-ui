@@ -1595,6 +1595,13 @@ and the rack follows it; the conversation keeps the composer on the
 first screen. Vanilla `layout(root, options)` sets the markers, runs the
 rack tabs, the drop zone, the composer, the gate button and the tool rail.
 
+Inside a rack pane the parts sit 12 px apart (`--hb-s3`) and a
+`.hb-panel-hd` gets 24 px above it (`--hb-s5`), so a head opens a group.
+Margins collapse, so a part with its own bottom gap is not doubled. A
+mounted view's `.hb-view` host is display contents, so its first part
+takes the gap. Put parts straight in the pane; do not add local margins
+between them.
+
 ### Markers
 
 Every layout writes `data-ux` on its parts and the screen gate reads them:
