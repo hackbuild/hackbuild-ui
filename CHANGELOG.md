@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.12
+
+- The mask module is two files: `mask-ops` holds the algorithms as plain
+  functions (wand, fills, grow, shrink, smooth, brush, outputs) and
+  `mask-editor` binds them to a canvas. `mask` re-exports both, so every
+  import stays as it was.
+
 ## 0.10.11
 
 - Parts inside a rack pane sit 12 px apart, and a `.hb-panel-hd` gets
