@@ -1350,9 +1350,12 @@ a.hb-card{ display:block; color:inherit; text-decoration:none }
 }
 @media (hover:hover) and (pointer:fine){ .hb-nav-cta:hover{ background:var(--hb-pink-deep); border-color:var(--hb-pink-deep) } }
 .hb-nav-toggle{ display:inline-flex; margin-left:auto }
+.hb-nav-action{ display:flex; align-items:center; gap:var(--hb-s2); margin-left:auto }
+.hb-nav-action + .hb-nav-toggle{ margin-left:var(--hb-s2) }
 @media(min-width:761px){
   .hb-nav{ padding:0 max(var(--hb-s5), env(safe-area-inset-right)) 0 max(var(--hb-s5), env(safe-area-inset-left)) }
   .hb-nav-links{ display:flex }
+  .hb-nav-links + .hb-nav-action{ margin-left:var(--hb-s4) }
   .hb-nav-toggle{ display:none }
 }
 
@@ -1523,10 +1526,11 @@ a.hb-media-card{ color:var(--hb-ink); text-decoration:none }
 .hb-media-body h3{ font-size:22px; line-height:1.25 }
 .hb-media-body h3 a{ color:var(--hb-ink); text-decoration:none }
 @media (hover:hover) and (pointer:fine){ .hb-media-body h3 a:hover{ color:var(--hb-pink) } }
-/* Descriptions clamp to two lines so a grid of cards stays level. */
+/* Descriptions clamp to two lines so a grid of cards stays level. A page that
+   wants more sets --hb-media-lines: a number, or none for all of it. */
 .hb-media-body p{
   margin:0; color:var(--hb-ink-2); font-size:13.5px; line-height:1.55;
-  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  display:-webkit-box; -webkit-line-clamp:var(--hb-media-lines, 2); -webkit-box-orient:vertical;
   overflow:hidden;
 }
 .hb-media-tags{ display:flex; flex-wrap:wrap; gap:6px }
@@ -1628,6 +1632,8 @@ a.hb-media-card{ color:var(--hb-ink); text-decoration:none }
   color:var(--hb-ink-3); flex:0 0 auto;
 }
 .hb-track.is-on .dur{ color:var(--hb-paper) }
+.hb-playlist-title{ font-family:var(--hb-display); font-size:17px }
+.hb-playlist-note{ margin:0; font-size:13px; color:var(--hb-ink-2) }
 .hb-playlist-bar{
   display:flex; gap:var(--hb-s2); align-items:center; flex-wrap:wrap;
   margin-top:var(--hb-s3);

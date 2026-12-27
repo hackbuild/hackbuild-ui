@@ -16,7 +16,10 @@ function selectors(text) {
 test("shop.css only styles .hb-shop or its own parts", () => {
   const own = /^\.hb-(pegs|hang|price|qty|levels|specs|band|title|heading)/;
   for (const list of selectors(css)) {
-    const parts = list.replace(/\([^()]*\)/g, "").split(",").map((s) => s.trim()).filter(Boolean);
+    // Brackets can hold brackets, so take them off from the inside out.
+    let bare = list;
+    while (/\([^()]*\)/.test(bare)) bare = bare.replace(/\([^()]*\)/g, "");
+    const parts = bare.split(",").map((s) => s.trim()).filter(Boolean);
     for (const s of parts) assert.ok(/\.hb-shop/.test(s) || own.test(s), `not scoped: ${s}`);
   }
 });
@@ -41,4 +44,26 @@ test("the link color does not reach a hang tag's name", () => {
 test("a ghost button is ink on paper, and never keeps the card fill or shadow", () => {
   const rule = /\.hb-shop \.hb-btn\.hb-btn-ghost\{([^}]*)\}/.exec(css)?.[1] ?? "";
   for (const want of ["background:transparent", "box-shadow:none", "color:var(--hb-ink)"]) assert.ok(rule.includes(want), want);
+});
+
+test("text on a paper card keeps its own color on the ink band", () => {
+  const rule = /\.hb-shop \.hb-band :is\(\.hb-soft[^{]*\{ color:var\(--hb-paper-dim\) \}/.exec(css)?.[0] ?? "";
+  for (const paper of [".hb-panel", ".hb-card", ".hb-media-card", ".hb-hang", ".hb-plaque"]) assert.ok(rule.includes(paper), paper);
+});
+
+test("footer links are paper, not the link pink", () => {
+  const link = css.indexOf(".hb-shop a:not([class])"), foot = css.indexOf(".hb-shop .hb-footer-col a{");
+  assert.ok(foot > link);
+  assert.match(css.slice(foot, css.indexOf("}", foot)), /color:var\(--hb-paper\)/);
+});
+
+test("the track that is playing is ink on pink", () => {
+  assert.match(css, /\.hb-shop \.hb-track\.is-on,[^{]*\{ color:var\(--hb-ink\) \}/);
+});
+
+test("what is in the nav's action slot stays in the bar at every width", () => {
+  assert.match(read("src/components/HbNav.vue"), /v-if="\$slots\.action" class="hb-nav-action"/);
+  assert.match(read("src/components/HbNav.vue"), /class="hb-nav" v-bind="\$attrs"/);
+  const base = read("src/styles/hackbuild.css");
+  assert.ok(!/\.hb-nav-action\{[^}]*display:none/.test(base));
 });

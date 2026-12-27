@@ -13,16 +13,21 @@ export interface HbPlaylistItem {
   src?: string
   duration?: string
   date?: string
+  /** One line about it, under the player. */
+  note?: string
 }
 
 interface Props {
   items: HbPlaylistItem[]
   /** Track list heading. */
   heading?: string
+  /** The words on the three controls. */
+  labels?: { prev?: string; next?: string; autoplay?: string }
 }
 
 const props = withDefaults(defineProps<Props>(), {
   heading: 'playlist',
+  labels: () => ({}),
 })
 
 /** Index of the playing track. */
@@ -66,22 +71,23 @@ function pad(value: number): string {
         <slot name="empty" />
       </HbVideoFrame>
       <div v-if="item" class="hb-kv" style="border-bottom: 0; padding-top: 10px">
-        <span style="font-family: var(--hb-display); font-size: 17px">{{ item.title }}</span>
+        <span class="hb-playlist-title">{{ item.title }}</span>
         <span class="hb-stats">
           <span v-if="item.duration"><HbIcon set="solid" name="clock" :size="14" />{{ item.duration }}</span>
           <span v-if="item.date"><HbIcon set="solid" name="calendar" :size="14" />{{ item.date }}</span>
         </span>
       </div>
+      <p v-if="item?.note" class="hb-playlist-note">{{ item.note }}</p>
       <div class="hb-playlist-bar">
         <HbButton size="sm" variant="secondary" :disabled="current <= 0" @click="go(current - 1)">
           <template #icon><HbIcon set="solid" name="arrow-left" :size="14" /></template>
-          prev
+          {{ props.labels.prev ?? 'prev' }}
         </HbButton>
         <HbButton size="sm" variant="secondary" @click="go(current + 1)">
-          next
+          {{ props.labels.next ?? 'next' }}
           <template #icon><HbIcon set="solid" name="arrow-right" :size="14" /></template>
         </HbButton>
-        <HbChip v-model="autoplay">autoplay</HbChip>
+        <HbChip v-model="autoplay">{{ props.labels.autoplay ?? 'autoplay' }}</HbChip>
       </div>
     </div>
     <div>

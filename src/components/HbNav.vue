@@ -17,11 +17,17 @@ interface Props {
   links?: HbNavLink[]
   /** Brand link target. */
   homeHref?: string
+  /** Heading of the drawer the links move into, with a close button beside it. */
+  drawerTitle?: string
 }
+
+// Two roots, so say where a class or an id goes: the bar.
+defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(defineProps<Props>(), {
   links: () => [],
   homeHref: '/',
+  drawerTitle: undefined,
 })
 
 const open = ref(false)
@@ -29,8 +35,9 @@ const open = ref(false)
 
 <template>
   <!-- Page navigation. Tool shells use HbHeader instead. One pink call to
-       action at most. Below 760 px the links move into a drawer. -->
-  <nav class="hb-nav">
+       action at most. Below 760 px the links move into a drawer; what is in
+       the action slot stays in the bar at every width. -->
+  <nav class="hb-nav" v-bind="$attrs">
     <a class="hb-nav-brand" :href="props.homeHref">
       <slot name="brand">
         <HbMark reversed :size="26" />
@@ -51,11 +58,12 @@ const open = ref(false)
         </a>
       </slot>
     </div>
+    <div v-if="$slots.action" class="hb-nav-action"><slot name="action" /></div>
     <button class="hb-iconbtn hb-nav-toggle" type="button" aria-label="open navigation" @click="open = true">
       <HbIcon set="solid" name="menu" :size="18" />
     </button>
   </nav>
-  <HbDrawer v-model="open">
+  <HbDrawer v-model="open" :title="props.drawerTitle" label="navigation">
     <div style="display: flex; flex-direction: column; gap: 4px">
       <slot name="drawer">
         <a

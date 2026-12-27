@@ -959,8 +959,8 @@ hack in ink, dot and build in pink.
 centered content column.
 
 ```ts
-<HbNav> props { links?: HbNavLink[] = () => []; homeHref?: string = '/' }
-  slots brand, default, drawer
+<HbNav> props { links?: HbNavLink[] = () => []; homeHref?: string = '/'; drawerTitle?: string = undefined }
+  slots brand, default, action, drawer
 ```
 
 page nav with drawer collapse.
@@ -1014,7 +1014,7 @@ media plate, tags, quiet links.
 pink framed embed on the void.
 
 ```ts
-<HbPlaylist> props { "v-model"?: number; "v-model:autoplay"?: boolean; items: HbPlaylistItem[]; heading?: string = 'playlist' }
+<HbPlaylist> props { "v-model"?: number; "v-model:autoplay"?: boolean; items: HbPlaylistItem[]; heading?: string = 'playlist'; labels?: { prev?: string; next?: string; autoplay?: string } = () => ({}) }
   events { change: [index: number] }
   slots empty
 ```

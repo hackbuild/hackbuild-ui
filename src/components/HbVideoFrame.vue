@@ -45,6 +45,7 @@ const embedUrl = computed(() => {
         v-if="embedUrl"
         :src="embedUrl"
         :title="props.title"
+        loading="lazy"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowfullscreen
       />

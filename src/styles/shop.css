@@ -133,11 +133,12 @@ body.hb.hb-shop::before{ content:none }
 
 /* On ink, pink text takes the lit value; a paper surface inside goes back. */
 .hb-shop :is(.hb-on-ink,.hb-band,.hb-footer){ --hb-pink-ink:var(--hb-pink-lit) }
-.hb-shop :is(.hb-on-ink,.hb-band,.hb-footer) :is(.hb-panel,.hb-card,.hb-media-card,.hb-hang){ --hb-pink-ink:#c2006a }
+.hb-shop :is(.hb-on-ink,.hb-band,.hb-footer) :is(.hb-panel,.hb-card,.hb-media-card,.hb-hang,.hb-plaque,.hb-playlist-tracks){ --hb-pink-ink:#c2006a }
 
 /* The ink band: a full width section on ink. */
 .hb-band{ background:var(--hb-ink); color:var(--hb-paper) }
-.hb-shop .hb-band .hb-soft,.hb-shop .hb-band p:not(.hb-kicker){ color:var(--hb-paper-dim) }
+/* Text straight on the band, not text on a paper card that sits on it. */
+.hb-shop .hb-band :is(.hb-soft, p:not(.hb-kicker)):not(:is(.hb-panel,.hb-card,.hb-media-card,.hb-hang,.hb-plaque) *){ color:var(--hb-paper-dim) }
 .hb-shop .hb-band .hb-btn{ box-shadow:5px 5px 0 var(--hb-paper) }
 .hb-shop .hb-band .hb-btn:active{ box-shadow:none }
 
@@ -172,7 +173,10 @@ body.hb.hb-shop::before{ content:none }
 .hb-shop .hb-nav-cta:active{ transform:translate(3px,3px); box-shadow:none }
 
 .hb-shop .hb-footer{ border-top:0; padding:28px 0 }
-.hb-shop .hb-footer-col a{ font-size:14px; opacity:1 }
+.hb-shop .hb-footer-col{ gap:0 }
+.hb-shop .hb-footer-col a{ font-size:14px; opacity:1; color:var(--hb-paper); min-height:44px; display:inline-flex; align-items:center }
+@media (hover:hover) and (pointer:fine){ .hb-shop .hb-footer-col a:hover{ color:var(--hb-pink-lit) } }
+.hb-shop .hb-footer-bottom{ font-size:13px; opacity:1; color:var(--hb-paper-dim) }
 
 .hb-shop .hb-header{ height:calc(64px + env(safe-area-inset-top)); background:var(--hb-paper) }
 .hb-shop .hb-header h1{ font-family:var(--hb-utility); font-size:18px; font-weight:600; letter-spacing:0 }
@@ -217,6 +221,7 @@ body.hb.hb-shop::before{ content:none }
 
 .hb-shop :is(.hb-modal,.hb-drawer)::before{ background:rgba(26,26,26,.6) }
 .hb-shop .hb-modal > .hb-panel{ background:var(--hb-paper) }
+.hb-shop .hb-drawer .hb-row{ font-size:16px; min-height:52px; padding:8px 4px; color:var(--hb-ink); text-decoration:none; border-bottom:var(--hb-border) dashed var(--hb-paper-rule) }
 .hb-shop .hb-drawer-hd,.hb-shop .hb-modal-hd{ font-family:var(--hb-display); font-size:36px; font-weight:400; line-height:1; border-bottom:var(--hb-border) solid var(--hb-ink); padding-bottom:14px; margin-top:0 }
 .hb-shop .hb-toast{ font-size:14px; text-transform:none; letter-spacing:0; padding:12px 16px }
 .hb-shop .hb-empty{ background:none; padding:36px 20px }
@@ -267,6 +272,42 @@ body.hb.hb-shop::before{ content:none }
 /* ==========================================================================
    6. SHOP PARTS
    ========================================================================== */
+
+/* Tags are quiet words on ink; on the ink band they step up a shade to show. */
+.hb-shop .hb-tag{ font-family:var(--hb-utility); font-size:12px; font-weight:600; letter-spacing:0; line-height:1.5; padding:3px 8px }
+.hb-shop .hb-tag.is-pink{ color:var(--hb-ink) }
+.hb-shop :is(.hb-on-ink,.hb-band,.hb-footer) .hb-tl-item .hb-tag{ background:var(--hb-ink-2); color:var(--hb-paper) }
+
+/* Timeline: ruled rows on whatever surface it sits on, no cards. */
+.hb-shop .hb-timeline{ gap:0 }
+.hb-shop .hb-tl-item{ background:none; color:inherit; border:0; border-top:var(--hb-border) solid currentColor; padding:20px 0 22px }
+.hb-shop .hb-tl-head .hb-tl-title{ font-family:var(--hb-utility); font-size:20px; font-weight:600; line-height:1.3 }
+.hb-shop .hb-tl-title a{ color:inherit; text-underline-offset:4px; display:inline-block; padding:9px 0; margin:-9px 0 }
+@media (hover:hover) and (pointer:fine){ .hb-shop .hb-tl-title a:hover{ color:var(--hb-pink-ink) } }
+.hb-shop .hb-tl-head .hb-tl-period{ font-family:var(--hb-utility); font-size:14px; color:inherit }
+@media(max-width:700px){ .hb-shop .hb-tl-head .hb-tl-period{ margin-left:0; flex-basis:100% } }
+.hb-shop .hb-tl-sub{ font-size:15px; font-weight:500; text-transform:none; letter-spacing:0; color:inherit; margin-top:2px }
+.hb-shop .hb-tl-item p{ font-size:15px; line-height:1.55; max-width:62em }
+
+.hb-shop .hb-plaque h3{ font-size:19px }
+.hb-shop .hb-plaque .hb-plaque-meta{ font-family:var(--hb-utility); font-size:14px; color:var(--hb-ink-2) }
+.hb-shop .hb-plaque p{ font-size:15px; line-height:1.55 }
+
+.hb-shop .hb-media-body{ padding:18px }
+.hb-shop .hb-media-body h3{ font-size:20px }
+.hb-shop .hb-media-body p{ font-size:14px; line-height:1.55 }
+.hb-shop .hb-media-links{ gap:0 18px }
+.hb-shop .hb-media-links a{ font-family:var(--hb-utility); font-size:14px; font-weight:600; min-height:44px; display:inline-flex; align-items:center; text-underline-offset:3px }
+
+/* Playlist: ink on pink for the one playing, words at reading size. */
+.hb-shop .hb-playlist{ gap:28px }
+.hb-shop .hb-playlist-title{ font-family:var(--hb-utility); font-size:18px; font-weight:600; line-height:1.35 }
+.hb-shop .hb-playlist-note{ font-size:14px }
+.hb-shop .hb-playlist .hb-stats{ font-size:14px }
+.hb-shop .hb-track{ font-size:14px; line-height:1.4; min-height:48px; padding:12px; border-bottom:var(--hb-border) dashed var(--hb-paper-rule); border-left:0 }
+.hb-shop .hb-track :is(.no,.dur){ font-family:var(--hb-utility); font-size:14px; color:var(--hb-ink-2) }
+.hb-shop .hb-track.is-on,.hb-shop .hb-track.is-on :is(.no,.dur){ color:var(--hb-ink) }
+.hb-shop .hb-track.is-on{ font-weight:600 }
 
 /* Pegboard. --hb-peg and --hb-peg-x are set by the page so an odd number of
    holes fits a column and every hook lands in a real hole. */

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.10.15
+
+- `HbNav` has an `action` slot. What is in it stays in the bar at every
+  width, while the links move into the drawer. `drawerTitle` gives that
+  drawer a heading and a close button, and a class set on `HbNav` now
+  reaches the bar.
+- `HbPlaylist` items take a `note`, one line under the player, and `labels`
+  sets the words on the three controls. `HbVideoFrame` loads its embed when
+  it is scrolled near.
+- `--hb-media-lines` sets how many lines of a media card's text show. It is
+  2 where nothing is set, as before; `none` shows all of it.
+- Shop mode, found while moving hack.build onto it: text on a paper card on
+  the ink band keeps its ink. The timeline is ruled rows. Tags, plaques,
+  media cards, the playlist and the footer read at shop sizes, and the
+  track that is playing is ink on pink.
+
 ## 0.10.14
 
 - Shop mode, found while building the shop itself: the ghost button is

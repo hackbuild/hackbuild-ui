@@ -6033,6 +6033,13 @@
      "required": false,
      "default": "'/'",
      "doc": "Brand link target."
+    },
+    {
+     "name": "drawerTitle",
+     "type": "string",
+     "required": false,
+     "default": "undefined",
+     "doc": "Heading of the drawer the links move into, with a close button beside it."
     }
    ],
    "models": [],
@@ -6040,6 +6047,7 @@
    "slots": [
     "brand",
     "default",
+    "action",
     "drawer"
    ]
   },
@@ -6560,6 +6568,13 @@
      "required": false,
      "default": "'playlist'",
      "doc": "Track list heading."
+    },
+    {
+     "name": "labels",
+     "type": "{ prev?: string; next?: string; autoplay?: string }",
+     "required": false,
+     "default": "() => ({})",
+     "doc": "The words on the three controls."
     }
    ],
    "models": [
