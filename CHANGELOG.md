@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.10.13
+
+- Shop mode: `shop.css` and the `.hb-shop` class carry the look of
+  shop.hack.build over the same parts. Two faces, 2 px lines, deeper
+  shadows, a 16 px body and 48 px controls. Nothing in `styles.css` moved,
+  so a page without the class renders as it did.
+- Four parts for a store: `HbHangTag`, `HbQty`, `HbLevels` and `HbSpecs`,
+  with `.hb-pegs` for the pegboard and `.hb-price` for a price on its own.
+- The heading face of shop mode, Thrash Punks, is a paid font. The package
+  names it and does not ship it. Without it headings use Permanent Marker.
+- The docs site has a look switch, so every part can be seen both ways.
+
 ## 0.10.12
 
 - The mask module is two files: `mask-ops` holds the algorithms as plain
