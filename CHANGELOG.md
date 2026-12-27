@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.14
+
+- Shop mode, found while building the shop itself: the ghost button is
+  words in ink on paper and in paper on ink, where it was paper on paper. A
+  hang tag's name is ink with a pink hover, also when its link has no class.
+  A kicker on the ink band is pink. A toggle row's label is sentence case.
+
 ## 0.10.13
 
 - Shop mode: `shop.css` and the `.hb-shop` class carry the look of

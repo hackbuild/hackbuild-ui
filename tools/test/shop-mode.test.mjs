@@ -31,3 +31,14 @@ test("the paid font is named, never shipped", () => {
   assert.ok(!/thrash[^/]*\.(woff2?|ttf|otf)$/im.test(files));
   assert.ok(!/@font-face[^}]*Thrash/.test(css));
 });
+
+test("the link color does not reach a hang tag's name", () => {
+  // .hb-shop a:not([class]) weighs 0,2,1, so the name rule needs both classes and has to come later.
+  const link = css.indexOf(".hb-shop a:not([class])"), name = css.indexOf(".hb-shop .hb-hang-name a{");
+  assert.ok(link >= 0 && name > link);
+});
+
+test("a ghost button is ink on paper, and never keeps the card fill or shadow", () => {
+  const rule = /\.hb-shop \.hb-btn\.hb-btn-ghost\{([^}]*)\}/.exec(css)?.[1] ?? "";
+  for (const want of ["background:transparent", "box-shadow:none", "color:var(--hb-ink)"]) assert.ok(rule.includes(want), want);
+});

@@ -137,7 +137,7 @@ body.hb.hb-shop::before{ content:none }
 
 /* The ink band: a full width section on ink. */
 .hb-band{ background:var(--hb-ink); color:var(--hb-paper) }
-.hb-shop .hb-band .hb-soft,.hb-shop .hb-band p{ color:var(--hb-paper-dim) }
+.hb-shop .hb-band .hb-soft,.hb-shop .hb-band p:not(.hb-kicker){ color:var(--hb-paper-dim) }
 .hb-shop .hb-band .hb-btn{ box-shadow:5px 5px 0 var(--hb-paper) }
 .hb-shop .hb-band .hb-btn:active{ box-shadow:none }
 
@@ -241,6 +241,10 @@ body.hb.hb-shop::before{ content:none }
 .hb-shop .hb-btn.hb-btn-sm{ min-height:44px; padding:0 14px; font-size:14px; box-shadow:var(--hb-shadow-sm) }
 .hb-shop .hb-btn.hb-btn-sm:active{ transform:translate(3px,3px); box-shadow:none }
 .hb-shop .hb-btn.hb-btn-lg{ min-height:56px; font-size:18px }
+/* The quiet button: words only, in ink on paper and in paper on ink. */
+.hb-shop .hb-btn.hb-btn-ghost{ background:transparent; border-color:transparent; box-shadow:none; color:var(--hb-ink); text-decoration:underline; text-underline-offset:3px }
+.hb-shop :is(.hb-on-ink,.hb-band,.hb-footer) .hb-btn.hb-btn-ghost{ color:var(--hb-paper) }
+@media (hover:hover) and (pointer:fine){ .hb-shop .hb-btn.hb-btn-ghost:hover{ transform:none; box-shadow:none; color:var(--hb-pink-ink) } }
 .hb-shop .hb-btn:is([disabled],.is-disabled){ background:var(--hb-paper-sunk); color:var(--hb-ink-2); border-color:var(--hb-ink); box-shadow:none; transform:none }
 
 .hb-shop .hb-chip{ min-height:44px; padding:0 14px; font-size:14px; font-weight:600; box-shadow:none }
@@ -281,8 +285,8 @@ body.hb.hb-shop::before{ content:none }
 .hb-hang-edge{ background:var(--hb-ink); padding:2px; height:100% }
 .hb-hang-face{ background:var(--hb-paper-raised); color:var(--hb-ink); padding:14px; display:flex; flex-direction:column; gap:6px; height:100% }
 .hb-shop .hb-hang-name{ font-family:var(--hb-display); font-size:28px; font-weight:400; line-height:.95; letter-spacing:.01em; margin:0 }
-.hb-hang-name a{ color:inherit; text-decoration:none }
-@media (hover:hover) and (pointer:fine){ .hb-hang-name a:hover{ color:var(--hb-pink-ink) } }
+.hb-shop .hb-hang-name a{ color:inherit; text-decoration:none }
+@media (hover:hover) and (pointer:fine){ .hb-shop .hb-hang-name a:hover{ color:var(--hb-pink-ink) } }
 .hb-shop .hb-hang-line,.hb-shop .hb-hang-note{ font-size:13px; line-height:1.45; color:var(--hb-ink-2); margin:0 }
 .hb-hang-buy{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:auto; padding-top:6px }
 .hb-hang.is-lg .hb-hang-face{ padding:18px 20px 20px }
@@ -301,6 +305,8 @@ body.hb.hb-shop::before{ content:none }
 .hb-price.is-word,.hb-hang.is-lg .hb-price.is-word{ font-size:15px }
 
 /* Quantity: two 44 px squares and the count between them. */
+.hb-shop .hb-togrow-label{ font-family:var(--hb-utility); font-size:15px; font-weight:600; letter-spacing:0; text-transform:none }
+.hb-shop .hb-togrow-why{ font-size:14px; color:var(--hb-ink-2) }
 .hb-qty{ display:inline-flex }
 .hb-qty > button{ width:44px; height:44px; padding:0; border:var(--hb-border) solid var(--hb-ink); background:var(--hb-paper-raised); color:var(--hb-ink); font-family:var(--hb-utility); font-size:20px; font-weight:600; line-height:1; cursor:pointer }
 .hb-qty > button[disabled]{ color:var(--hb-ink-4); cursor:not-allowed }
