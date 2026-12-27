@@ -1,0 +1,322 @@
+/* ==========================================================================
+   hack.build shop mode
+   Version 1.0
+
+   The look of shop.hack.build, as a mode over the class layer. Import it
+   after hackbuild.css and put .hb-shop on the root beside .hb:
+
+     import '@virgilvox/hackbuild-ui/styles.css'
+     import '@virgilvox/hackbuild-ui/shop.css'
+     <body class="hb hb-shop">
+
+   What changes: two faces instead of five, 2 px lines, deeper shadows,
+   16 px body, taller controls. Same paper, ink and pink. A page without
+   .hb-shop renders as it did before this file existed.
+
+   The heading face is Thrash Punks by Wingsart Studio, a paid font. It is
+   named here and never shipped here: a site with a licence declares its own
+   @font-face, and every other site falls back to Permanent Marker.
+   ========================================================================== */
+
+/* Every number and tag in the class layer is sized for VT323, which draws
+   small on its body. This is Plex at 80 percent under its own name, so those
+   rules keep their size and nothing overflows. 15 px VT323 lands on 12 px
+   Plex, the floor of this mode. */
+@font-face{
+  font-family:'HB Plex Readout'; font-style:normal; font-weight:400 700; font-display:swap;
+  src:url('./fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2');
+  size-adjust:80%;
+}
+
+/* ==========================================================================
+   1. TOKENS
+   ========================================================================== */
+
+.hb-shop{
+  color-scheme:light;
+
+  /* ---- paper and ink ---------------------------------------------------- */
+  --hb-ink-2:       #4a4740;     /* second level text */
+  --hb-ink-3:       #4a4740;     /* labels and notes read at the same strength */
+  --hb-paper-rule:  #c9c1ae;     /* dashed rules between rows */
+  --hb-paper-dim:   #d8d2c4;     /* running text on the ink band */
+
+  /* ---- pink. The fill, one for text on paper, one for text on ink. ------- */
+  --hb-pink-ink:    #c2006a;     /* 5.28:1 on paper */
+  --hb-pink-lit:    #ff6fb8;     /* on the ink band */
+
+  /* ---- the wall ---------------------------------------------------------- */
+  --hb-board:       #e9e0cc;     /* pegboard */
+  --hb-hole:        #9d8f73;     /* its holes */
+  --hb-hole-lip:    #f7f1e2;     /* the light catching the far edge of a hole */
+  --hb-shade:       #cbbfa5;     /* the shadow a product drops on the board */
+  --hb-shade-ghost: #cfc4ab;     /* the outline left when it is off its hook */
+  --hb-peg:         44px;        /* hole spacing */
+  --hb-peg-x:       0px;         /* where the first hole starts */
+  --hb-gold:        #d8a531;     /* gold plate. Products only. */
+
+  /* ---- levels. Always low to high, always with the number printed. ------- */
+  --hb-l1:#3fbf5f; --hb-l2:#8fd14f; --hb-l3:#f2d33a; --hb-l4:#f29a2e; --hb-l5:#e8463a;
+
+  /* ---- type. Two faces. -------------------------------------------------- */
+  --hb-display:  'Thrash Punks', 'Permanent Marker', cursive;
+  --hb-utility:  'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --hb-note:     var(--hb-utility);
+  --hb-body:     var(--hb-utility);
+  --hb-tagline:  var(--hb-utility);
+  --hb-readout:  'HB Plex Readout', 'IBM Plex Mono', ui-monospace, monospace;
+  --hb-size-title:   clamp(56px, 8.4vw, 112px);
+  --hb-size-heading: clamp(36px, 5.6vw, 58px);
+
+  /* ---- structure --------------------------------------------------------- */
+  --hb-border:    2px;
+  --hb-border-em: 2px;
+  --hb-border-hd: 2px;
+  --hb-ring:      3px;           /* focus */
+  --hb-shadow-sm: 3px 3px 0 var(--hb-ink);
+  --hb-shadow:    5px 5px 0 var(--hb-ink);
+  --hb-shadow-lg: 8px 8px 0 var(--hb-ink);
+  --hb-shadow-xl: 8px 8px 0 var(--hb-ink);
+  --hb-shadow-pink: 8px 8px 0 var(--hb-ink);
+  --hb-wide:      1240px;
+  --hb-cut:       16px;          /* the 45 degree corner of a hang tag */
+}
+
+/* The marketing blocks set their own line and shadows on the element. */
+.hb-shop :is(.hb-zine,.hb-prose,.hb-hero,.hb-cta,.hb-cover,.hb-footer,.hb-nav,.hb-media-card,.hb-timeline,.hb-plaque,.hb-playlist,.hb-vframe,.hb-sechead,.hb-ink-block){
+  --hb-shadow-lg:8px 8px 0 var(--hb-ink);
+  --hb-shadow-xl:8px 8px 0 var(--hb-ink);
+}
+
+/* ==========================================================================
+   2. PAGE AND TYPE
+   ========================================================================== */
+
+body.hb.hb-shop{ font-size:16px; line-height:1.6; overflow-x:clip }
+/* Flat paper. No grain, no dots: the only texture is the pegboard. */
+body.hb.hb-shop::before{ content:none }
+
+.hb-shop h1,.hb-shop .hb-display,.hb-shop .hb-hero h1,.hb-shop .hb-hero-title,.hb-title{
+  font-family:var(--hb-display); font-weight:400; line-height:1; letter-spacing:.01em; margin:0;
+}
+.hb-shop h1{ font-size:clamp(40px, 6vw, 72px) }
+.hb-shop .hb-hero h1,.hb-shop .hb-hero-title,.hb-shop .hb-title{ font-size:var(--hb-size-title) }
+.hb-shop h2,.hb-heading{
+  font-family:var(--hb-display); font-weight:400; line-height:1; letter-spacing:.01em; margin:0;
+  font-size:clamp(30px, 4vw, 42px);
+}
+.hb-shop .hb-heading,.hb-shop .hb-hero h2,.hb-shop .hb-cta h2,.hb-shop .hb-sechead h2{ font-size:var(--hb-size-heading) }
+.hb-shop h3,.hb-shop .hb-zine h3,.hb-shop .hb-prose h3{
+  font-family:var(--hb-utility); font-size:18px; font-weight:600; line-height:1.3; letter-spacing:0;
+}
+/* Thrash Punks stops at 26 px. The small names in the class layer that ask
+   for the display face go to Plex 600. */
+.hb-shop :is(.hb-empty-title,.hb-tl-title,.hb-avcard-thumb,.hb-avatar){
+  font-family:var(--hb-utility); font-weight:600; font-size:18px;
+}
+.hb-shop :is(.hb-hero,.hb-prose,.hb-cta,.hb-zine){ font-family:var(--hb-utility); font-size:16px }
+.hb-shop a:not([class]){ color:var(--hb-pink-ink) }
+.hb-shop .hb-soft{ color:var(--hb-ink-2) }
+.hb-shop .hb-small{ font-size:13px; line-height:1.5; color:var(--hb-ink-2) }
+.hb-shop .hb-label{ font-size:14px; font-weight:500; text-transform:none; letter-spacing:0; color:inherit }
+.hb-shop .hb-readout-label{ font-size:13px; font-weight:600; text-transform:none; letter-spacing:0 }
+.hb-shop .hb-readout,.hb-shop .hb-stat-block .hb-stat-value{ color:var(--hb-ink) }
+.hb-shop .hb-tagline{ font-style:normal }
+.hb-shop .hb-accent{ color:var(--hb-pink-ink) }
+.hb-shop .hb-hint,.hb-shop .hb-field .hb-hint,.hb-shop .hb-field .hb-error{ font-size:13px }
+.hb-shop code{ background:var(--hb-paper-sunk); border:0; font-size:.94em }
+.hb-shop pre{ box-shadow:none; font-size:13px; line-height:1.65 }
+.hb-shop pre code{ background:none }
+.hb-shop .hb-wordmark{ font-weight:600 }
+.hb-shop .hb-wordmark b{ color:inherit; font-weight:600 }
+.hb-shop :focus-visible{ outline:var(--hb-ring) solid var(--hb-pink); outline-offset:3px }
+
+/* On ink, pink text takes the lit value; a paper surface inside goes back. */
+.hb-shop :is(.hb-on-ink,.hb-band,.hb-footer){ --hb-pink-ink:var(--hb-pink-lit) }
+.hb-shop :is(.hb-on-ink,.hb-band,.hb-footer) :is(.hb-panel,.hb-card,.hb-media-card,.hb-hang){ --hb-pink-ink:#c2006a }
+
+/* The ink band: a full width section on ink. */
+.hb-band{ background:var(--hb-ink); color:var(--hb-paper) }
+.hb-shop .hb-band .hb-soft,.hb-shop .hb-band p{ color:var(--hb-paper-dim) }
+.hb-shop .hb-band .hb-btn{ box-shadow:5px 5px 0 var(--hb-paper) }
+.hb-shop .hb-band .hb-btn:active{ box-shadow:none }
+
+/* ==========================================================================
+   3. CHROME
+   ========================================================================== */
+
+/* The top bar is paper with one ink rule, and stays put. */
+.hb-shop .hb-nav{
+  background:var(--hb-paper); color:var(--hb-ink); min-height:64px;
+  border-bottom:var(--hb-border) solid var(--hb-ink);
+  padding:0 max(20px, env(safe-area-inset-right), calc((100% - var(--hb-wide)) / 2 + 20px)) 0 max(20px, env(safe-area-inset-left), calc((100% - var(--hb-wide)) / 2 + 20px));
+  position:sticky; top:0; z-index:var(--hb-z-sticky);
+}
+@media(max-width:700px){ .hb-shop .hb-nav{ min-height:56px } }
+.hb-shop .hb-nav-brand{ color:var(--hb-ink); min-height:44px }
+.hb-shop .hb-nav .hb-wordmark,.hb-shop .hb-nav .hb-on-ink .hb-wordmark{ color:var(--hb-ink); font-size:18px }
+/* On paper the ring of the mark is ink. */
+.hb-shop .hb-nav-brand svg path:first-of-type{ fill:var(--hb-ink) }
+.hb-shop .hb-nav-links{ gap:20px }
+.hb-shop .hb-nav-link{
+  font-size:14px; font-weight:400; text-transform:none; letter-spacing:0;
+  color:var(--hb-ink); opacity:1; border:0; padding:12px 0;
+}
+@media (hover:hover) and (pointer:fine){ .hb-shop .hb-nav-link:hover{ color:var(--hb-pink-ink) } }
+.hb-shop .hb-nav-link.is-active,.hb-shop .hb-nav-link[aria-current="page"]{ color:var(--hb-ink); text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:6px }
+.hb-shop .hb-nav-cta{
+  background:var(--hb-pink); color:var(--hb-ink); font-weight:600; padding:0 14px; min-height:44px;
+  display:inline-flex; align-items:center; border:var(--hb-border) solid var(--hb-ink); box-shadow:var(--hb-shadow-sm);
+}
+@media (hover:hover) and (pointer:fine){ .hb-shop .hb-nav-cta:hover{ background:var(--hb-pink); color:var(--hb-ink); border-color:var(--hb-ink); transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--hb-ink) } }
+.hb-shop .hb-nav-cta:active{ transform:translate(3px,3px); box-shadow:none }
+
+.hb-shop .hb-footer{ border-top:0; padding:28px 0 }
+.hb-shop .hb-footer-col a{ font-size:14px; opacity:1 }
+
+.hb-shop .hb-header{ height:calc(64px + env(safe-area-inset-top)); background:var(--hb-paper) }
+.hb-shop .hb-header h1{ font-family:var(--hb-utility); font-size:18px; font-weight:600; letter-spacing:0 }
+.hb-shop .hb-header.is-ink{ background:var(--hb-ink); height:auto; border-bottom:0 }
+
+.hb-shop .hb-tabs{ background:var(--hb-paper) }
+.hb-shop .hb-tab{ font-family:var(--hb-utility); font-size:14px; font-weight:600; padding:12px 16px; min-height:44px }
+.hb-shop .hb-tabs.is-ink{ background:var(--hb-paper); border-bottom:var(--hb-border) solid var(--hb-ink) }
+.hb-shop .hb-tabs.is-ink > .hb-tab{ font-size:14px; text-transform:none; letter-spacing:0; color:var(--hb-ink); opacity:1; border-bottom-width:4px; padding:12px 14px 8px }
+.hb-shop .hb-tabs.is-ink > .hb-tab:is(.is-active,[aria-selected="true"]){ color:var(--hb-ink) }
+
+/* ==========================================================================
+   4. SURFACES
+   ========================================================================== */
+
+.hb-shop .hb-panel{ padding:26px }
+.hb-shop .hb-card{ padding:20px; box-shadow:var(--hb-shadow) }
+@media (hover:hover) and (pointer:fine){ .hb-shop :is(a.hb-card,.hb-card.is-interactive):hover{ transform:translate(-1px,-1px); box-shadow:6px 6px 0 var(--hb-ink) } }
+.hb-shop .hb-panel-hd{ font-family:var(--hb-utility); font-size:18px; font-weight:600; border-bottom:var(--hb-border) dashed var(--hb-paper-rule) }
+.hb-shop .hb-panel-hd-inst{ margin:-26px -26px var(--hb-s4); padding:10px 26px; font-family:var(--hb-utility); font-size:16px; font-weight:600; border-bottom:0 }
+.hb-shop .hb-pill{ font-family:var(--hb-utility); font-size:12px; font-weight:600; letter-spacing:0; padding:5px 9px }
+.hb-shop .hb-kicker{ font-family:var(--hb-utility); font-size:15px; font-weight:500; letter-spacing:0; background:none; color:var(--hb-pink-ink); padding:0 }
+.hb-shop .hb-sechead .hb-sechead-link{ font-size:14px; text-transform:none; letter-spacing:0; color:var(--hb-pink-ink) }
+.hb-shop .hb-callout-title{ font-size:14px; font-weight:600; text-transform:none; letter-spacing:0 }
+
+/* Rows: label and value over a dashed rule. */
+.hb-shop .hb-kv{ padding:10px 0; border-bottom:var(--hb-border) dashed var(--hb-paper-rule) }
+
+.hb-shop .hb-table{ font-size:14px }
+.hb-shop .hb-table th{ font-size:14px; font-weight:600; text-transform:none; letter-spacing:0; background:none; color:var(--hb-ink); border-bottom:var(--hb-border) solid var(--hb-ink); padding:8px 14px 8px 0 }
+.hb-shop .hb-table td{ padding:10px 14px 10px 0; border-bottom:var(--hb-border) dashed var(--hb-paper-rule) }
+.hb-shop .hb-table tbody tr:nth-child(even){ background:none }
+@media (hover:hover) and (pointer:fine){ .hb-shop .hb-table tbody tr:hover{ background:var(--hb-paper-sunk) } }
+
+/* Folds stack as a list of questions: rules between, no boxes. */
+.hb-shop .hb-fold{ border:0; border-top:var(--hb-border) solid var(--hb-ink); background:none; margin:0 }
+.hb-shop .hb-fold:last-of-type{ border-bottom:var(--hb-border) solid var(--hb-ink) }
+.hb-shop .hb-fold > summary{ font-family:var(--hb-utility); font-size:17px; font-weight:600; text-transform:none; letter-spacing:0; padding:16px 0; background:none; color:var(--hb-ink) }
+.hb-shop .hb-fold[open] > summary{ border-bottom:0 }
+.hb-shop .hb-fold > summary::before{ color:var(--hb-pink-ink); font-size:20px; line-height:1; width:1em }
+.hb-shop .hb-fold > div{ padding:0 0 20px; max-width:62em; color:var(--hb-ink-2) }
+
+.hb-shop :is(.hb-modal,.hb-drawer)::before{ background:rgba(26,26,26,.6) }
+.hb-shop .hb-modal > .hb-panel{ background:var(--hb-paper) }
+.hb-shop .hb-drawer-hd,.hb-shop .hb-modal-hd{ font-family:var(--hb-display); font-size:36px; font-weight:400; line-height:1; border-bottom:var(--hb-border) solid var(--hb-ink); padding-bottom:14px; margin-top:0 }
+.hb-shop .hb-toast{ font-size:14px; text-transform:none; letter-spacing:0; padding:12px 16px }
+.hb-shop .hb-empty{ background:none; padding:36px 20px }
+.hb-shop .hb-menu-item{ font-size:14px; text-transform:none; letter-spacing:0; min-height:44px }
+
+/* ==========================================================================
+   5. CONTROLS
+   48 px, small ones 44. They press down into their shadow.
+   ========================================================================== */
+
+.hb-shop .hb-btn{
+  min-height:48px; padding:0 24px; font-size:16px; font-weight:600; line-height:1.2;
+  justify-content:center; white-space:nowrap; border-width:var(--hb-border);
+}
+@media (hover:hover) and (pointer:fine){
+  .hb-shop .hb-btn:hover{ transform:translate(-1px,-1px); box-shadow:6px 6px 0 var(--hb-ink) }
+  .hb-shop .hb-btn:not(.hb-btn-go,.hb-btn-ink,.hb-btn-danger,.hb-btn-ghost):hover{ background:var(--hb-pink) }
+  .hb-shop .hb-btn-go:hover{ background:var(--hb-pink) }
+  .hb-shop .hb-btn.hb-btn-sm:hover{ box-shadow:4px 4px 0 var(--hb-ink) }
+}
+.hb-shop .hb-btn:active{ transform:translate(5px,5px); box-shadow:none }
+.hb-shop .hb-btn.hb-btn-sm{ min-height:44px; padding:0 14px; font-size:14px; box-shadow:var(--hb-shadow-sm) }
+.hb-shop .hb-btn.hb-btn-sm:active{ transform:translate(3px,3px); box-shadow:none }
+.hb-shop .hb-btn.hb-btn-lg{ min-height:56px; font-size:18px }
+.hb-shop .hb-btn:is([disabled],.is-disabled){ background:var(--hb-paper-sunk); color:var(--hb-ink-2); border-color:var(--hb-ink); box-shadow:none; transform:none }
+
+.hb-shop .hb-chip{ min-height:44px; padding:0 14px; font-size:14px; font-weight:600; box-shadow:none }
+@media (hover:hover) and (pointer:fine){ .hb-shop .hb-chip:not(.is-on):hover{ background:var(--hb-paper-sunk) } }
+
+.hb-shop :is(.hb-input,.hb-select,.hb-textarea){ min-height:48px; padding:10px 12px; font-size:16px; border-radius:0 }
+.hb-shop .hb-textarea{ min-height:96px; line-height:1.5 }
+.hb-shop :is(.hb-input,.hb-select,.hb-textarea):focus{ border-color:var(--hb-ink); box-shadow:none; outline:var(--hb-ring) solid var(--hb-pink); outline-offset:2px }
+.hb-shop :is(.hb-input,.hb-select,.hb-textarea).is-invalid{ border-color:var(--hb-pink-ink); box-shadow:inset 0 0 0 1px var(--hb-pink-ink) }
+.hb-shop .hb-field{ gap:6px; margin-bottom:0 }
+.hb-shop .hb-field .hb-error{ color:var(--hb-pink-ink) }
+.hb-shop .hb-check{ font-size:14px; min-height:44px }
+.hb-shop .hb-check input{ width:20px; height:20px }
+.hb-shop .hb-iconbtn{ width:44px; height:44px; box-shadow:none }
+.hb-shop .hb-seg > button{ min-height:44px; padding:0 14px; font-size:14px; font-weight:600; text-transform:none; letter-spacing:0 }
+.hb-shop .hb-seg > button.is-on{ background:var(--hb-ink); color:var(--hb-paper) }
+.hb-shop .hb-header.is-ink .hb-seg > button.is-on{ background:var(--hb-paper); color:var(--hb-ink) }
+.hb-shop .hb-page{ min-width:44px; height:44px; font-size:14px }
+
+/* ==========================================================================
+   6. SHOP PARTS
+   ========================================================================== */
+
+/* Pegboard. --hb-peg and --hb-peg-x are set by the page so an odd number of
+   holes fits a column and every hook lands in a real hole. */
+.hb-pegs{
+  background-color:var(--hb-board);
+  background-image:radial-gradient(circle at 50% 50%, var(--hb-hole) 0 2.7px, var(--hb-hole-lip) 3.2px 3.8px, transparent 4.4px);
+  background-size:var(--hb-peg) var(--hb-peg); background-position:var(--hb-peg-x) 0;
+}
+
+/* Hang tag. The top corners are cut, so the shadow is a filter on the
+   wrapper: a box shadow would be clipped with them. */
+.hb-hang{ position:relative; width:100%; filter:drop-shadow(5px 5px 0 var(--hb-ink)) }
+.hb-hang-edge,.hb-hang-face{
+  clip-path:polygon(var(--hb-cut) 0, calc(100% - var(--hb-cut)) 0, 100% var(--hb-cut), 100% 100%, 0 100%, 0 var(--hb-cut));
+}
+.hb-hang-edge{ background:var(--hb-ink); padding:2px; height:100% }
+.hb-hang-face{ background:var(--hb-paper-raised); color:var(--hb-ink); padding:14px; display:flex; flex-direction:column; gap:6px; height:100% }
+.hb-shop .hb-hang-name{ font-family:var(--hb-display); font-size:28px; font-weight:400; line-height:.95; letter-spacing:.01em; margin:0 }
+.hb-hang-name a{ color:inherit; text-decoration:none }
+@media (hover:hover) and (pointer:fine){ .hb-hang-name a:hover{ color:var(--hb-pink-ink) } }
+.hb-shop .hb-hang-line,.hb-shop .hb-hang-note{ font-size:13px; line-height:1.45; color:var(--hb-ink-2); margin:0 }
+.hb-hang-buy{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:auto; padding-top:6px }
+.hb-hang.is-lg .hb-hang-face{ padding:18px 20px 20px }
+.hb-shop .hb-hang.is-lg .hb-hang-name{ font-size:46px }
+.hb-shop .hb-hang.is-lg :is(.hb-hang-line,.hb-hang-note){ font-size:15px }
+@media(max-width:700px){
+  .hb-hang{ filter:drop-shadow(3px 3px 0 var(--hb-ink)) }
+  .hb-hang-face{ padding:12px 10px 10px }
+  .hb-shop .hb-hang-name{ font-size:26px }
+  .hb-shop .hb-hang.is-lg .hb-hang-name{ font-size:38px }
+}
+
+/* Price. A word in its place, such as sold out, is set smaller. */
+.hb-price{ font-family:var(--hb-utility); font-size:22px; font-weight:600; line-height:1; white-space:nowrap; font-variant-numeric:tabular-nums }
+.hb-hang.is-lg .hb-price,.hb-price.is-lg{ font-size:30px }
+.hb-price.is-word,.hb-hang.is-lg .hb-price.is-word{ font-size:15px }
+
+/* Quantity: two 44 px squares and the count between them. */
+.hb-qty{ display:inline-flex }
+.hb-qty > button{ width:44px; height:44px; padding:0; border:var(--hb-border) solid var(--hb-ink); background:var(--hb-paper-raised); color:var(--hb-ink); font-family:var(--hb-utility); font-size:20px; font-weight:600; line-height:1; cursor:pointer }
+.hb-qty > button[disabled]{ color:var(--hb-ink-4); cursor:not-allowed }
+@media (hover:hover) and (pointer:fine){ .hb-qty > button:not([disabled]):hover{ background:var(--hb-paper-sunk) } }
+.hb-qty > output{ min-width:52px; display:grid; place-items:center; border:solid var(--hb-ink); border-width:var(--hb-border) 0; background:var(--hb-paper-raised); font-weight:600; font-variant-numeric:tabular-nums }
+
+/* Levels: field strength, low to high. */
+.hb-levels{ display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:6px; margin:0; padding:0; list-style:none; width:100%; max-width:460px }
+.hb-levels > li{ background:var(--hb-l, var(--hb-l1)); color:var(--hb-ink); padding:8px 4px; text-align:center; font-family:var(--hb-utility); font-size:18px; font-weight:600; line-height:1.3 }
+.hb-levels > li:nth-child(2){ --hb-l:var(--hb-l2) } .hb-levels > li:nth-child(3){ --hb-l:var(--hb-l3) }
+.hb-levels > li:nth-child(4){ --hb-l:var(--hb-l4) } .hb-levels > li:nth-child(5){ --hb-l:var(--hb-l5) }
+
+/* Spec rows. */
+.hb-specs{ margin:0 }
+.hb-specs > div{ display:grid; grid-template-columns:8em minmax(0,1fr); gap:12px; padding:10px 0; border-top:var(--hb-border) dashed var(--hb-paper-rule); font-size:14px; line-height:1.5 }
+.hb-specs dt{ font-weight:600 }
+.hb-specs dd{ margin:0; overflow-wrap:anywhere }
+
+@media (prefers-reduced-motion:reduce){ .hb-shop *,.hb-shop *::before,.hb-shop *::after{ animation:none!important; transition:none!important } }

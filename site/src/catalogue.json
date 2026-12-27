@@ -647,6 +647,27 @@
    ]
   },
   {
+   "category": "shop",
+   "entries": [
+    {
+     "name": "HbHangTag",
+     "blurb": "name, one line, price, one button; cut corners"
+    },
+    {
+     "name": "HbQty",
+     "blurb": "one fewer, the count, one more"
+    },
+    {
+     "name": "HbLevels",
+     "blurb": "two to five readings, low to high"
+    },
+    {
+     "name": "HbSpecs",
+     "blurb": "term and detail rows over dashed rules"
+    }
+   ]
+  },
+  {
    "category": "docs",
    "entries": [
     {
@@ -3580,6 +3601,72 @@
     "default"
    ]
   },
+  "HbHangTag": {
+   "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "doc": "What it is called."
+    },
+    {
+     "name": "line",
+     "type": "string",
+     "required": false,
+     "default": "undefined",
+     "doc": "One line: what it is, then what it does."
+    },
+    {
+     "name": "note",
+     "type": "string",
+     "required": false,
+     "default": "undefined",
+     "doc": "A second line, such as when it ships."
+    },
+    {
+     "name": "price",
+     "type": "string",
+     "required": false,
+     "default": "undefined",
+     "doc": "'$49', or the words that stand in for a price: 'Sold out'."
+    },
+    {
+     "name": "word",
+     "type": "boolean",
+     "required": false,
+     "default": "false",
+     "doc": "The price is words, set smaller."
+    },
+    {
+     "name": "href",
+     "type": "string",
+     "required": false,
+     "default": "undefined",
+     "doc": "The name links here."
+    },
+    {
+     "name": "size",
+     "type": "'sm' | 'lg'",
+     "required": false,
+     "default": "'sm'",
+     "doc": "lg is for the one thing being launched."
+    },
+    {
+     "name": "level",
+     "type": "2 | 3 | 4",
+     "required": false,
+     "default": "2",
+     "doc": "Heading level of the name."
+    }
+   ],
+   "models": [],
+   "events": [],
+   "slots": [
+    "name",
+    "default",
+    "action"
+   ]
+  },
   "HbHash": {
    "props": [
     {
@@ -4309,6 +4396,26 @@
    "slots": [
     "default"
    ]
+  },
+  "HbLevels": {
+   "props": [
+    {
+     "name": "levels",
+     "type": "Array<string | number>",
+     "required": true,
+     "doc": "Two to five readings, low to high. The number is always printed."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "default": "'Levels, low to high'",
+     "doc": "What the numbers measure, for screen readers."
+    }
+   ],
+   "models": [],
+   "events": [],
+   "slots": []
   },
   "HbLicence": {
    "props": [
@@ -6742,6 +6849,38 @@
    "events": [],
    "slots": []
   },
+  "HbQty": {
+   "props": [
+    {
+     "name": "min",
+     "type": "number",
+     "required": false,
+     "default": "1"
+    },
+    {
+     "name": "max",
+     "type": "number",
+     "required": false,
+     "default": "20"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": false,
+     "default": "''",
+     "doc": "What is being counted, for screen readers: 'Wrench bolo'."
+    }
+   ],
+   "models": [
+    {
+     "name": "v-model",
+     "type": "number",
+     "doc": "How many. Stays between min and max."
+    }
+   ],
+   "events": [],
+   "slots": []
+  },
   "HbQueueStrip": {
    "props": [
     {
@@ -7545,6 +7684,19 @@
      "args": "id: string | null"
     }
    ],
+   "slots": []
+  },
+  "HbSpecs": {
+   "props": [
+    {
+     "name": "specs",
+     "type": "HbSpec[]",
+     "required": true,
+     "doc": "Real sizes, real materials. Leave out what is not known yet."
+    }
+   ],
+   "models": [],
+   "events": [],
    "slots": []
   },
   "HbSpinner": {

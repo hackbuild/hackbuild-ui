@@ -1044,3 +1044,31 @@ If a new tool needs something this set does not have, the system is
 missing a component. Grow `hackbuild.css` and this document rather than
 letting the tool invent a one-off. That rule is what has kept the language
 coherent across the bench tools so far.
+
+## Shop
+
+These need `shop.css` and `.hb-shop` on the root.
+
+### HbHangTag
+
+Name, one line, price, one button, with the top corners cut. `name`, `line`,
+`note`, `price`, `word` (the price is words), `href`, `size` (`'sm' \| 'lg'`),
+`level` (heading level). Slots: default, `name`, `action`.
+
+### HbQty
+
+`v-model` number, `min`, `max`, `label`. Two 44 px squares and the count.
+
+### HbLevels
+
+`levels` (two to five, low to high), `label`.
+
+### HbSpecs
+
+`specs`: `Array<{ term: string; detail: string }>`.
+
+### Classes
+
+`.hb-pegs` is the pegboard, `.hb-price` a price, `.hb-band` an ink section,
+`.hb-title` and `.hb-heading` the two large heading sizes, `.hb-soft` and
+`.hb-small` the second level of text.

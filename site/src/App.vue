@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { HbHeader, HbPill, HbToaster } from '@hackbuild/ui'
+import { HbHeader, HbToaster } from '@hackbuild/ui'
+import LookSwitch from './components/LookSwitch.vue'
 
 const route = useRoute()
 const bare = computed(() => Boolean(route.meta.bare))
@@ -11,6 +12,7 @@ const nav = [
   { label: 'components', to: '/components' },
   { label: 'guidelines', to: '/guidelines' },
   { label: 'tokens', to: '/tokens' },
+  { label: 'shop', to: '/shop' },
   { label: 'look', to: '/look' },
   { label: 'icons', to: '/icons' },
   { label: 'brand', to: '/brand' },
@@ -31,7 +33,7 @@ function isHere(to: string) {
   </template>
   <template v-else>
     <HbHeader ink title="hack" accent=".build" tagline="make things. break things. repeat.">
-      <HbPill status="live">v1.2</HbPill>
+      <LookSwitch />
     </HbHeader>
     <nav class="hb-tabs is-ink">
       <router-link

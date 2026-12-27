@@ -108,3 +108,18 @@
 .icons-name{ font-family:var(--hb-utility); font-size:11px; color:var(--hb-ink-3); overflow-wrap:anywhere; text-align:center }
 .icons-row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center }
 .icons-zine{ display:inline-flex; align-items:center; gap:8px; font-family:var(--hb-utility); font-size:11px; color:var(--hb-ink-3); background:transparent }
+
+/* shop mode page */
+.shop-page section > *{ min-width:0 }
+.shop-page section{ display:grid; grid-template-columns:minmax(0,1fr); gap:var(--hb-s5); padding:var(--hb-s7) 0 0 }
+.shop-page .shop-lead{ max-width:44em; margin:var(--hb-s5) 0 }
+.shop-rules{ margin:0; padding-left:20px; display:grid; gap:var(--hb-s2); max-width:46em }
+.shop-swatch{ border:var(--hb-border) solid var(--hb-ink); background:var(--hb-paper-raised); display:grid; align-content:start; font-size:13px; padding-bottom:10px }
+.shop-swatch > *{ padding:0 12px; overflow-wrap:anywhere }
+.shop-swatch i{ height:72px; border-bottom:var(--hb-border) solid var(--hb-ink); margin-bottom:10px }
+.shop-wall{ display:grid; gap:32px 24px; padding:32px 20px 40px; align-items:end; border:var(--hb-border) solid var(--hb-ink) }
+@media(min-width:761px){ .shop-wall{ grid-template-columns:1.4fr 1fr } }
+/* in shop mode the docs side nav keeps the 12 px floor and full contrast */
+.hb-shop .site-side h4{ font-size:13px; text-transform:none; letter-spacing:0; color:var(--hb-ink) }
+.hb-shop .site-side a{ font-size:13px; padding:5px 8px }
+.hb-shop .site-side a.is-here{ color:var(--hb-pink-ink); border-left-color:var(--hb-pink) }

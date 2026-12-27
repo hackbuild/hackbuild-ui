@@ -99,6 +99,7 @@ Then `bg-paper`, `text-ink`, `font-display` and `shadow-hard` work in your own m
 | `@virgilvox/hackbuild-ui` | the Vue parts, composables (`useToast`, `useHotkeys`), the mark paths, types | [catalogue](https://hackbuild.github.io/hackbuild-ui/#/components), [llms.md](llms.md) |
 | `@virgilvox/hackbuild-ui/vanilla` | the same behaviour as functions over the classes: `layout`, `tabs`, `menu`, `modal`, `hotkeys` and the rest | [llms.md](llms.md), [docs/components.md](docs/components.md) |
 | `@virgilvox/hackbuild-ui/styles.css` | the tokens and the whole class layer | [docs/tokens.md](docs/tokens.md) |
+| `@virgilvox/hackbuild-ui/shop.css` | shop mode: the look of shop.hack.build, on `.hb-shop` | [docs/tokens.md](docs/tokens.md) |
 | `@virgilvox/hackbuild-ui/tokens.css` | the tokens alone | [docs/tokens.md](docs/tokens.md) |
 | `@virgilvox/hackbuild-ui/theme.css` | the Tailwind v4 bridge | [docs/tailwind.md](docs/tailwind.md) |
 | `@virgilvox/hackbuild-ui/fonts-local.css`, `fonts-inline.css`, `fonts.css` | the five faces from disk, inline, or Google Fonts | [docs/getting-started.md](docs/getting-started.md) |

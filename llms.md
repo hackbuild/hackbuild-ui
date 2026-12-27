@@ -1080,6 +1080,33 @@ seeded little people on plates.
 
 square pips: difficulty, skill.
 
+#### shop
+
+```ts
+<HbHangTag> props { name: string; line?: string = undefined; note?: string = undefined; price?: string = undefined; word?: boolean = false; href?: string = undefined; size?: 'sm' | 'lg' = 'sm'; level?: 2 | 3 | 4 = 2 }
+  slots name, default, action
+```
+
+name, one line, price, one button; cut corners.
+
+```ts
+<HbQty> props { "v-model"?: number; min?: number = 1; max?: number = 20; label?: string = '' }
+```
+
+one fewer, the count, one more.
+
+```ts
+<HbLevels> props { levels: Array<string | number>; label?: string = 'Levels, low to high' }
+```
+
+two to five readings, low to high.
+
+```ts
+<HbSpecs> props { specs: HbSpec[] }
+```
+
+term and detail rows over dashed rules.
+
 #### docs
 
 ```ts
@@ -3290,6 +3317,7 @@ Types: Activity, ActivityOptions, ActivitySummary, ActivityTask, ArtLayer, ArtRe
 ### stylesheets and assets
 
 - `@virgilvox/hackbuild-ui/styles.css`: the tokens and the whole class layer
+- `@virgilvox/hackbuild-ui/shop.css`: shop mode: the look of shop.hack.build, on `.hb-shop`
 - `@virgilvox/hackbuild-ui/tokens.css`: the tokens alone
 - `@virgilvox/hackbuild-ui/theme.css`: the Tailwind v4 bridge
 - `@virgilvox/hackbuild-ui/fonts-local.css`, `fonts-inline.css`, `fonts.css`: the five faces from disk, inline, or Google Fonts

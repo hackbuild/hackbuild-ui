@@ -216,6 +216,15 @@ export const registry: RegistryGroup[] = [
     ],
   },
   {
+    category: 'shop',
+    entries: [
+      { name: 'HbHangTag', blurb: 'name, one line, price, one button; cut corners' },
+      { name: 'HbQty', blurb: 'one fewer, the count, one more' },
+      { name: 'HbLevels', blurb: 'two to five readings, low to high' },
+      { name: 'HbSpecs', blurb: 'term and detail rows over dashed rules' },
+    ],
+  },
+  {
     category: 'docs',
     entries: [
       { name: 'HbDocPage', blurb: 'side nav beside the page, a drawer on a phone' },

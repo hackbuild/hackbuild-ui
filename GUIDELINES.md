@@ -701,6 +701,41 @@ inventing a one-off.
 
 ---
 
+## 7c. Shop mode
+
+The look of shop.hack.build, as a mode. Import `shop.css` after `styles.css`
+and put `.hb-shop` beside `.hb` on the root. `styles.css` does not change.
+
+Use it for a store, a landing page, a portfolio or docs: pages a person reads.
+Keep the default for benches, racks and stages, where VT323 fits more on a row.
+
+| | default | shop mode |
+|---|---|---|
+| Faces | five, by job | Thrash Punks for names and big headings, Plex Mono for the rest |
+| Body | 14 px on 1.45 | 16 px on 1.6 |
+| Lines | 1.5 px, 2 px for emphasis | 2 px |
+| Shadows | 2, 3, 4 and 6 px | 3, 5 and 8 px |
+| Controls | 34 px with a mouse, 44 px by touch | 48 px, small 44 px |
+| Texture | grain, halftone or dots | none, and a pegboard for the wall |
+| Top bar | ink with a pink rule | paper with an ink rule |
+| Pink text on paper | `--hb-pink` | `--hb-pink-ink`, 5.28:1 |
+| Case | lowercase | sentence case |
+
+Rules that hold in this mode:
+
+- The product is the loudest thing on screen. Show it as an object to turn.
+- One pink button per view.
+- Color past paper, ink and pink belongs to products and the five levels.
+  Levels run low to high and the number is always printed on them.
+- Thrash Punks stops at 26 px. Plex stops at 12 px.
+- Corners are square, or cut at 45 degrees by `--hb-cut`.
+
+Thrash Punks is a paid font by Wingsart Studio. Never add the file to this
+repository or to the package. A site that holds a licence declares the face.
+
+VT323 rules read `--hb-readout`, which this mode points at Plex drawn at 80
+percent. Sizes stay where they were written, so no row overflows.
+
 ## 8. Checklist before shipping an artifact
 
 - [ ] Zero em dashes, en dashes and emoji in the whole file, including comments

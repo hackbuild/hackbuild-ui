@@ -166,3 +166,22 @@ overlay always sits on top; it is texture, not chrome.
 | `--hb-spark-h` | `28px` | sparkline height in a drive row |
 | `--hb-spark-big-h` | `112px` | the larger chart a drive row opens |
 | `--hb-log-h` | `480px` | cause timeline scroll ceiling |
+
+## Shop mode
+
+`@virgilvox/hackbuild-ui/shop.css` remaps the tokens above under `.hb-shop`
+and adds its own. Import it after `styles.css`.
+
+| Token | Value | For |
+|---|---|---|
+| `--hb-pink-ink` | `#c2006a` | links and pink text on paper |
+| `--hb-pink-lit` | `#ff6fb8` | pink text on the ink band |
+| `--hb-paper-rule` | `#c9c1ae` | dashed rules between rows |
+| `--hb-paper-dim` | `#d8d2c4` | running text on the ink band |
+| `--hb-board`, `--hb-hole` | `#e9e0cc`, `#9d8f73` | the pegboard |
+| `--hb-shade` | `#cbbfa5` | the shadow a product drops on the board |
+| `--hb-l1` to `--hb-l5` | green to red | field strength, low to high |
+| `--hb-peg`, `--hb-peg-x` | `44px`, `0px` | hole spacing and offset, set by the page |
+| `--hb-size-title` | `clamp(56px, 8.4vw, 112px)` | `.hb-title`, the hero |
+| `--hb-size-heading` | `clamp(36px, 5.6vw, 58px)` | `.hb-heading`, a section |
+| `--hb-cut` | `16px` | the cut corner of a hang tag |

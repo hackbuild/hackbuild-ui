@@ -55,6 +55,9 @@ generated string, including code comments, log output, and test fixtures.
   src/styles/hackbuild.css keyed off tokens in src/styles/tokens.css.
   If a component needs new CSS, grow the stylesheet and document it in
   GUIDELINES.md rather than inlining a one-off.
+- Shop mode is the one other stylesheet: src/styles/shop.css, every rule
+  under .hb-shop or a new hb- part, and nothing in hackbuild.css may depend
+  on it. Never add the Thrash Punks font file to this repository.
 - Tokens are the only source of design values. No raw hex, no raw px
   spacing in components. New values go into tokens.css first.
 - Props are typed interfaces with withDefaults. Emits are typed. Two way
