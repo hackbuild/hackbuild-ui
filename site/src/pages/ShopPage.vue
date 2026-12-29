@@ -64,8 +64,8 @@ const mail = ref('you@')
       <section>
         <h2>The wall</h2>
         <div class="hb-pegs shop-wall">
-          <HbHangTag size="lg" name="SENSELET" price="$49" line="A pendant that senses EMF like a K-II and electric fields like a REM pod." note="Ships in about 4 to 6 weeks." :level="3">
-            <template #action><HbButton variant="go" size="sm">Preorder</HbButton></template>
+          <HbHangTag size="lg" name="SINELET" price="$39.99" line="A pendant that senses EMF like a K-II and electric fields like a REM pod." note="Delivered in 4 to 8 weeks." :level="3">
+            <template #action><HbButton variant="go" size="sm">Buy now</HbButton></template>
           </HbHangTag>
           <HbHangTag name="Wrench bolo" price="$28" line="The hack.build mark on braided cord, with its wrench for tips." :level="3">
             <template #action><HbButton size="sm">Add to cart</HbButton></template>
@@ -76,7 +76,7 @@ const mail = ref('you@')
       <section>
         <h2>Parts</h2>
         <div class="demo-row">
-          <HbButton variant="go">Preorder</HbButton><HbButton>Add to cart</HbButton>
+          <HbButton variant="go">Buy now</HbButton><HbButton>Add to cart</HbButton>
           <HbButton size="sm">Email me</HbButton><HbButton disabled>Sold out</HbButton>
         </div>
         <div class="demo-row">
@@ -94,7 +94,7 @@ const mail = ref('you@')
           </div>
         </div>
         <div>
-          <HbFold summary="When does my preorder ship?">SENSELET preorders ship in about 4 to 6 weeks.</HbFold>
+          <HbFold summary="When does my order arrive?">SINELET is delivered in 4 to 8 weeks.</HbFold>
           <HbFold summary="What does shipping cost?">The rates come from the shop settings.</HbFold>
         </div>
       </section>

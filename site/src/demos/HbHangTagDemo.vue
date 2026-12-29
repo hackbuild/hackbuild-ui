@@ -4,11 +4,11 @@ import DemoSection from '../components/DemoSection.vue'
 import PropsTable from '../components/PropsTable.vue'
 
 const code = `<HbHangTag
-  size="lg" name="SENSELET" href="/senselet" price="$49"
+  size="lg" name="SINELET" href="/sinelet" price="$39.99"
   line="A pendant that senses EMF like a K-II and electric fields like a REM pod."
-  note="Ships in about 4 to 6 weeks."
+  note="Delivered in 4 to 8 weeks."
 >
-  <template #action><HbButton variant="go" size="sm">Preorder</HbButton></template>
+  <template #action><HbButton variant="go" size="sm">Buy now</HbButton></template>
 </HbHangTag>`
 </script>
 
@@ -21,14 +21,14 @@ const code = `<HbHangTag
     <div class="hb-pegs demo-grid" style="padding: 32px 24px 40px; align-items: end">
       <HbHangTag
         size="lg"
-        name="SENSELET"
+        name="SINELET"
         href="#/shop"
-        price="$49"
+        price="$39.99"
         line="A pendant that senses EMF like a K-II and electric fields like a REM pod."
-        note="Ships in about 4 to 6 weeks."
+        note="Delivered in 4 to 8 weeks."
         :level="3"
       >
-        <template #action><HbButton variant="go" size="sm">Preorder</HbButton></template>
+        <template #action><HbButton variant="go" size="sm">Buy now</HbButton></template>
       </HbHangTag>
       <HbHangTag name="Wrench bolo" price="$28" line="The hack.build mark on braided cord, with its wrench for tips." :level="3">
         <template #action><HbButton size="sm">Add to cart</HbButton></template>
